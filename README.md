@@ -24,7 +24,7 @@ MineShare permet de gérer facilement un serveur Minecraft partagé entre amis a
 ### 1. Cloner le projet
 
 ```bash
-git clone <votre-repo>
+git clone https://github.com/Kataman7/MineShare
 cd MineShare
 ```
 
