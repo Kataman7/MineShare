@@ -1,0 +1,50 @@
+# Ce fichier est utilisé par l'app MineShare pour gérer Minecraft et Playit
+# Configuration personnalisable via le fichier .env
+
+services:
+  minecraft:
+    image: itzg/minecraft-server:latest
+    container_name: minecraft-server
+    environment:
+      EULA: "TRUE"
+      TYPE: "${MC_TYPE:-PAPER}"
+      VERSION: "${MC_VERSION:-LATEST}"
+      MEMORY: "${MC_MEMORY:-4G}"
+      DIFFICULTY: "${MC_DIFFICULTY:-normal}"
+      MODE: "${MC_GAMEMODE:-survival}"
+      MAX_PLAYERS: "${MC_MAX_PLAYERS:-20}"
+      VIEW_DISTANCE: "${MC_VIEW_DISTANCE:-10}"
+      ENABLE_COMMAND_BLOCK: "${MC_ENABLE_COMMAND_BLOCK:-false}"
+      PVP: "${MC_PVP:-true}"
+      MOTD: "${MC_MOTD:-Un serveur Minecraft MineShare}"
+      SEED: "${MC_SEED:-}"
+      LEVEL_TYPE: "${MC_LEVEL_TYPE:-DEFAULT}"
+      WHITELIST: "${MC_WHITELIST:-false}"
+      ONLINE_MODE: "${MC_ONLINE_MODE:-true}"
+      # Support pour mods/plugins
+      MODRINTH_PROJECTS: "${MC_MODRINTH_PROJECTS:-}"
+      CF_SLUG: "${MC_CURSEFORGE_FILES:-}"
+    ports:
+      - "25565:25565"
+    volumes:
+      - ${SERVER_DIR:-./server}:/data
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    networks:
+      - mineshare-network
+
+  playit:
+    image: ghcr.io/playit-cloud/playit-agent:latest
+    container_name: playit-tunnel
+    environment:
+      SECRET_KEY: "${PLAYIT_TOKEN}"
+    network_mode: "service:minecraft"
+    restart: unless-stopped
+    depends_on:
+      - minecraft
+
+networks:
+  mineshare-network:
+    name: mineshare_mineshare-network
+    external: true

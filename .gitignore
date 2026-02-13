@@ -1,0 +1,19 @@
+# Configuration (contient des secrets)
+.env
+
+# Node modules
+node_modules/
+
+# Logs
+*.log
+
+# Serveur Minecraft
+server/
+
+# Fichiers temporaires
+*.zip
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db

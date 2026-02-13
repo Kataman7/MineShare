@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⛏ MineShare</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            ⛏ MINESHARE
+        </div>
+        
+        <div class="content">
+            <div class="status-box">
+                <div class="status-line">
+                    <span class="status-label">Serveur:</span>
+                    <span id="server-status" class="status-value red">🔴 Arrêté</span>
+                </div>
+                <div class="status-line">
+                    <span class="status-label">Verrou:</span>
+                    <span id="lock-status" class="status-value">🔓 Disponible</span>
+                </div>
+                <div id="url-container"></div>
+            </div>
+
+            <div id="message-box" class="message-box">
+                Prêt
+            </div>
+
+            <div class="button-group">
+                <button id="btn-start">
+                    🟢 LANCER
+                </button>
+                <button id="btn-stop" class="stop">
+                    🔴 ARRÊTER
+                </button>
+            </div>
+        </div>
+
+        <div class="footer">
+            MineShare v1.0 - Rafraîchissement auto toutes les 5s
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

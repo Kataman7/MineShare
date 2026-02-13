@@ -1,0 +1,27 @@
+services:
+  # Application MineShare Web UI
+  mineshare:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mineshare-app
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./server:/server
+      - /var/run/docker.sock:/var/run/docker.sock
+      - mineshare-data:/app/data
+    env_file:
+      - .env
+    environment:
+      - TZ=Europe/Paris
+    networks:
+      - mineshare-network
+    restart: unless-stopped
+
+volumes:
+  mineshare-data:
+
+networks:
+  mineshare-network:
+    driver: bridge

@@ -1,0 +1,158 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+body {
+    background: #3c3c3c url('ressources/brick.png') repeat;
+    background-size: 64px 64px;
+    font-family: 'Courier New', monospace;
+    color: #fff;
+    image-rendering: pixelated;
+    -ms-interpolation-mode: nearest-neighbor;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    max-width: 600px;
+    width: calc(100% - 40px);
+    background: rgba(34, 34, 34, 0.95);
+    border: 4px solid #555;
+    box-shadow: 0 0 0 2px #000, 0 0 20px rgba(0,0,0,0.8);
+}
+
+.header {
+    background: #222;
+    border-bottom: 4px solid #444;
+    padding: 15px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.content {
+    padding: 20px;
+}
+
+.status-box {
+    background: #333;
+    border: 2px solid #666;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.status-line {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.status-label {
+    color: #aaa;
+}
+
+.status-value {
+    color: #0f0;
+}
+
+.status-value.red {
+    color: #f00;
+}
+
+.status-value.yellow {
+    color: #ff0;
+}
+
+.message-box {
+    background: #1a1a1a;
+    border: 2px solid #444;
+    padding: 10px;
+    margin: 15px 0;
+    min-height: 40px;
+    color: #0f0;
+}
+
+.message-box.error {
+    color: #f00;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+button {
+    flex: 1;
+    background: #4caf50;
+    border: 3px solid #000;
+    border-bottom-width: 5px;
+    border-right-width: 5px;
+    color: #fff;
+    padding: 15px;
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    text-shadow: 2px 2px 0 #000;
+}
+
+button:hover {
+    background: #5cbf60;
+}
+
+button:active {
+    border-bottom-width: 3px;
+    border-right-width: 3px;
+    transform: translate(2px, 2px);
+}
+
+button:disabled {
+    background: #666;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+button.stop {
+    background: #f44336;
+}
+
+button.stop:hover {
+    background: #ff5a4e;
+}
+
+.spinner {
+    display: inline-block;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { content: '|'; }
+    25% { content: '/'; }
+    50% { content: '─'; }
+    75% { content: '\\'; }
+    100% { content: '|'; }
+}
+
+.spinner::after {
+    content: '⛏';
+    animation: spin 1s steps(4) infinite;
+}
+
+.footer {
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+    color: #666;
+    border-top: 2px solid #333;
+}
+
+.url-box {
+    padding: 10px 0;
+    margin: 10px 0;
+    word-break: break-all;
+    color: #0f0;
+}
