@@ -2,6 +2,8 @@
 
 MineShare est une petite app qui permet à un groupe d’amis de partager un serveur Minecraft sans hébergement payant ni personne obligée de le laisser allumé en permanence. Par exemple, si Lucas veut jouer mais que ton PC est éteint, il lance simplement l’app, clique sur “Lancer le serveur” et le monde se télécharge automatiquement avant de démarrer. Ensuite, quand il a fini de jouer, il clique sur “Arrêter”, le monde est sauvegardé dans le cloud et tout le monde récupère la dernière version. Ainsi, le serveur peut être lancé par n’importe quel ami à tout moment, sans dépendre d’un seul ordinateur.
 
+<img src="public/ressources/webInterface.png" alt="INTERFACE WEB" width="500">
+
 **Gestionnaire de serveur Minecraft partagé avec interface web**
 
 MineShare permet de gérer facilement un serveur Minecraft partagé entre amis avec :
@@ -11,6 +13,8 @@ MineShare permet de gérer facilement un serveur Minecraft partagé entre amis a
 - 🚀 Démarrage/arrêt automatisé du serveur
 - 🌐 Tunnel public avec Playit.gg
 - 📦 100% Docker (aucune installation locale nécessaire)
+
+<img src="public/ressources/flux.png" alt="FLUX" width="500">
 
 ## Prérequis
 
